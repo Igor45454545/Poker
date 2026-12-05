@@ -12,3 +12,4 @@ C:\dev\poker\obj\Debug\net10.0\refint\poker.dll
 C:\dev\poker\obj\Debug\net10.0\poker.pdb
 C:\dev\poker\obj\Debug\net10.0\poker.genruntimeconfig.cache
 C:\dev\poker\obj\Debug\net10.0\ref\poker.dll
+C:\dev\poker\obj\Debug\net10.0\poker.sourcelink.json
