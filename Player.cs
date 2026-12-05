@@ -1,4 +1,4 @@
-using ConsolePoker.CardBuilder;
+using ConsolePoker.CardObject;
 
 namespace ConsolePoker.Player {
     public class Player
@@ -21,7 +21,7 @@ namespace ConsolePoker.Player {
         {
             foreach (Card cardFromHand in Hand)
             {
-                cardFromHand.PrintCard();
+                // cardFromHand.PrintCard();
             }
         }
     }

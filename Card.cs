@@ -1,6 +1,6 @@
 using System;
 
-namespace ConsolePoker.CardBuilder
+namespace ConsolePoker.CardObject
 {
     public enum Suit {
         Hearts = '♥',
@@ -16,17 +16,17 @@ namespace ConsolePoker.CardBuilder
     public class Card {
         public Suit Suit { get; }
         public Rank Rank { get; }
-        public int value { get; }
-        public ConsoleColor color { get; }
+        public int Value { get; }
+        public bool IsRed { get; }
 
         public Card(Suit suit, Rank rank){
             Suit = suit;
             Rank = rank;
-            value = (int)rank;
+            Value = (int)rank;
             if(Suit == Suit.Hearts || Suit == Suit.Diamonds) {
-                color = ConsoleColor.Red;
+                IsRed = true;
             } else if (Suit == Suit.Clubs || Suit == Suit.Spades) {
-                color = ConsoleColor.Black;
+                IsRed = false;
             }
         }
 
@@ -38,35 +38,5 @@ namespace ConsolePoker.CardBuilder
             Rank.King  => "K",
             _          => ((int)Rank).ToString()
         };
-
-        public void PrintCard(){
-            Console.ForegroundColor = ConsoleColor.Black;
-            Console.WriteLine($"╭──────────╮");
-            Console.Write($"│ ");
-            Console.ForegroundColor = color;
-            Console.Write(RankSymbol);
-            Console.ForegroundColor = ConsoleColor.Black;
-            Console.WriteLine($"        │");
-            Console.Write($"│ ");
-            Console.ForegroundColor = color;
-            Console.Write((char)Suit);
-            Console.ForegroundColor = ConsoleColor.Black;
-            Console.WriteLine($"        │");
-            Console.WriteLine($"│          │");
-            Console.WriteLine($"│          │");
-            Console.WriteLine($"│          │");
-            Console.Write($"│        ");
-            Console.ForegroundColor = color;
-            Console.Write((char)Suit);
-            Console.ForegroundColor = ConsoleColor.Black;
-            Console.WriteLine($" │");
-            Console.Write($"│        ");
-            Console.ForegroundColor = color;
-            Console.Write(RankSymbol);
-            Console.ForegroundColor = ConsoleColor.Black;
-            Console.WriteLine($" │");
-            Console.WriteLine($"╰──────────╯");
-            Console.ForegroundColor = ConsoleColor.Black;
-        }
     }
 }

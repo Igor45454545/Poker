@@ -1,7 +1,3 @@
-
-using System.ComponentModel;
-using System.Reflection.Metadata.Ecma335;
-
 namespace ConsolePoker.Rendering {
     public class Cell {
         public char CellChar { get; set; }
@@ -73,7 +69,8 @@ namespace ConsolePoker.Rendering {
             }
         }
 
-        public void AddElement(int startX, int startY, Cell[,] elementCells) {
+        public void AddElement(int startX, int startY, IDrawable element) {
+            Cell[,] elementCells = element.ToElement();
             int eWidth = elementCells.GetLength(1);
             int eHeight = elementCells.GetLength(0);
             for (int ey=0; ey<eHeight; ey++) {
