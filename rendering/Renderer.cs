@@ -25,8 +25,24 @@ namespace ConsolePoker.Rendering {
         }
     }
 
+    public class SceneItem
+    {
+        public IDrawable Item;
+        public Anchor Anchor;
+        public int OffsetX;
+        public int OffsetY;
+
+        public SceneItem(IDrawable item, Anchor anchor = Anchor.TopRight, int offsetX = 0, int offsetY = 0) {
+            Item = item;
+            Anchor = anchor;
+            OffsetX = offsetX;
+            OffsetY = offsetY;
+        }
+    }
+
     public class Canvas {
         public Cell[,] Cells;
+        public List<SceneItem> SceneItems = new List<SceneItem>();
         public int Height;
         public int Width;
         public ConsoleColor DefaultBackground = ConsoleColor.White;
@@ -39,9 +55,27 @@ namespace ConsolePoker.Rendering {
             ClearCanvas();
         }
 
+
+        public void Resize(int height, int width) {
+            Height = height-1;
+            Width = width;
+            Cells = new Cell[height-1, width];
+            // ClearCanvas();
+        }
+        public void Render(){
+            ClearCanvas();
+            foreach (SceneItem item in SceneItems) {
+                AddElementAnchored(item.Anchor, item.Item, item.OffsetX, item.OffsetY);
+            }
+            PrintCanvas();
+        }
         public void PrintCanvas() {
             for (int y=0; y<Height; y++) {
-                Console.SetCursorPosition(0, y);
+                try {
+                    Console.SetCursorPosition(0, y);
+                } catch (ArgumentOutOfRangeException) {
+                    break;
+                }
                 for (int x=0; x<Width; x++) {
                     Cells[y, x].PrintCell();
                 }
@@ -66,11 +100,11 @@ namespace ConsolePoker.Rendering {
             }
         }
 
-        public void AddText(int startX, int startY, string text, ConsoleColor foreground, ConsoleColor background) {
-            for (int i=0; i<text.Length; i++) {
-                Set(i+startX, startY, text[i], foreground, background);
-            }
-        }
+        // public void AddText(int startX, int startY, string text, ConsoleColor foreground, ConsoleColor background) {
+        //     for (int i=0; i<text.Length; i++) {
+        //         Set(i+startX, startY, text[i], foreground, background);
+        //     }
+        // }
 
         private void CopyCells(int startX, int startY, Cell[,] cells) {
             int eWidth = cells.GetLength(1);
@@ -83,12 +117,14 @@ namespace ConsolePoker.Rendering {
                 }
             }
         }
-        public void AddElement(int startX, int startY, IDrawable element) {
-            CopyCells(startX, startY, element.ToElement());
+        // public void AddElement(int startX, int startY, IDrawable element) {
+        //     SceneItems.Add(new SceneItem(element));
+        //     CopyCells(startX, startY, element.ToElement());
+        // }
+        public void AddSceneItem(IDrawable item, Anchor anchor = Anchor.TopLeft, int offsetX = 0, int offsetY = 0) {
+            SceneItems.Add(new SceneItem(item, anchor, offsetX, offsetY));
         }
-
         public void AddElementAnchored(Anchor anchor, IDrawable element, int offsetX = 0, int offsetY = 0) {
-            
             Cell[,] elementCells = element.ToElement();
             int eWidth = elementCells.GetLength(1);
             int eHeight = elementCells.GetLength(0);

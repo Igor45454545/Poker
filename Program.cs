@@ -13,7 +13,7 @@ namespace ConsolePoker
             // Create Canvas
             int CanvasHeight = Console.WindowHeight;
             int CanvasWidth = Console.WindowWidth;
-            Canvas canvas = new Canvas(CanvasHeight, CanvasWidth);
+            Canvas canvas = new Canvas(CanvasHeight-1, CanvasWidth);
 
             // Cards and containers
             Card aceHearts = new Card(Suit.Hearts, Rank.Ace);
@@ -28,11 +28,22 @@ namespace ConsolePoker
             Container container = new Container(cards, -6, Direction.Row, Anchor.Bottom);           
             Container container2 = new Container(cards, 0, Direction.Row, Anchor.TopRight);           
 
-            canvas.AddElementAnchored(container.Anchor, container, 1, 1);
-            canvas.AddElementAnchored(container2.Anchor, container2, 5, 5);
+            canvas.AddSceneItem(container, container.Anchor, 1, 1);
+            canvas.AddSceneItem(container2, container2.Anchor);
 
             // Update Canvas
-            canvas.PrintCanvas();
+            canvas.Render();
+            
+            while (true) {
+                if (CanvasHeight != Console.WindowHeight || CanvasWidth != Console.WindowWidth) {
+                    Console.Clear();
+                    CanvasHeight = Console.WindowHeight;
+                    CanvasWidth = Console.WindowWidth;
+                    canvas.Resize(CanvasHeight, CanvasWidth);
+                    canvas.Render();
+                }
+                Thread.Sleep(50);
+            }
         }
         
     }
