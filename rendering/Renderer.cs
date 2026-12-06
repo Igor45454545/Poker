@@ -1,6 +1,3 @@
-using System.Drawing;
-using System.Security.Cryptography.X509Certificates;
-
 namespace ConsolePoker.Rendering {
     public class Cell {
         public char CellChar { get; set; }
@@ -21,7 +18,11 @@ namespace ConsolePoker.Rendering {
             Console.ForegroundColor = Foreground;
             Console.BackgroundColor = Background;
             Console.Write($"{CellChar}");
-            Console.ResetColor();
+            // Console.ResetColor();
+        }
+        public bool SameAs(Cell other) {
+            if (other == null) { return false; }
+            return CellChar == other.CellChar && Foreground == other.Foreground && Background == other.Background;
         }
     }
 
@@ -42,6 +43,7 @@ namespace ConsolePoker.Rendering {
 
     public class Canvas {
         public Cell[,] Cells;
+        public Cell[,] PreviousFrame;
         public List<SceneItem> SceneItems = new List<SceneItem>();
         public int Height;
         public int Width;
@@ -57,9 +59,10 @@ namespace ConsolePoker.Rendering {
 
 
         public void Resize(int height, int width) {
-            Height = height-1;
+            Height = height;
             Width = width;
-            Cells = new Cell[height-1, width];
+            Cells = new Cell[height, width];
+            PreviousFrame = null;
             // ClearCanvas();
         }
         public void Render(){
@@ -68,16 +71,22 @@ namespace ConsolePoker.Rendering {
                 AddElementAnchored(item.Anchor, item.Item, item.OffsetX, item.OffsetY);
             }
             PrintCanvas();
+            PreviousFrame = Cells;
+            Cells = new Cell[Height, Width];
         }
         public void PrintCanvas() {
             for (int y=0; y<Height; y++) {
-                try {
-                    Console.SetCursorPosition(0, y);
-                } catch (ArgumentOutOfRangeException) {
-                    break;
-                }
                 for (int x=0; x<Width; x++) {
-                    Cells[y, x].PrintCell();
+                    if (PreviousFrame == null || !Cells[y, x].SameAs(PreviousFrame[y, x])) {
+                        try {
+                            Console.SetCursorPosition(x, y);
+                        } catch (ArgumentOutOfRangeException) {
+                            return;
+                        }
+                        Cells[y, x].PrintCell();
+                    } else {
+                        continue;
+                    }
                 }
             }
         }
