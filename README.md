@@ -131,27 +131,60 @@ ConsolePoker.sln
            ├── ChipsView.cs
            └── PlayerView.cs
 ```
-
-## How Code Works
+\
+# How Code Works
 ### Rendering:
 - **Vector2Int.cs :**
 Creates 2D vector from 2 integers (x, y). Can be added to anothere 2D vector.
 ```
-Vector2Int pos = new Vector2Int(X. Y)
+Vector2Int pos = new Vector2Int(X. Y);
 pos.X, pos.Y
 pos + startPos 
 ```
 - **Theme.cs :**
-Contains.
+Contains default values for background and foreground colors.
 ```
-Vector2Int pos = new Vector2Int(X. Y)
-pos.X, pos.Y
-pos + startPos 
+Console.ForegroundColor = Theme.Foreground;
+Console.BackgroundColor = Theme.Background;
 ```
-- **Vector2Int.cs :**
-Creates 2D vector from 2 integers (x, y). Can be added to anothere 2D vector.
+- **Cell.cs :**
+Holds value for single cell (char, foreground, background). Draw() will draw it in console. SameAs(other cell) checks if cells are alike.
 ```
-Vector2Int pos = new Vector2Int(X. Y)
-pos.X, pos.Y
-pos + startPos 
+Cell example = new Cell('#', Theme.Foreground, Theme.Background);
+example.Draw(); -> #
+example.SameAs(other) -> true (if other is the same as example)
+```
+- **Canvas.cs :** Creates empty canvas from [Vector2Int](ConsolePoker.App/Rendering/Vector2Int.cs) size. 
+
+```
+Canvas example = new Canvas(screenSize);
+```
+Sets new cell on specified 2D vector ↓
+```
+example.Set(pos, '#');
+```
+Sets existing cell on specified 2D vector ↓
+```
+Cell cell = new Cell('#');
+example.SetWithCell(pos, cell);
+```
+Clears cell to blank on specified 2D vector ↓
+```
+example.Clear(pos);
+```
+Clears whole canvas / fills with empty cells ↓
+```
+example.ClearAll();
+```
+Creates new Cell table of provided size, updates to size and fills canvas with empty cells ↓
+```
+example.Resize(size);
+```
+Copies [IDrawable](ConsolePoker.App/Rendering/IDrawable.cs) cells to specified 2D vector on canvas ↓
+```
+example.CopyCells(startPoint, card.ToCells());
+```
+Draws every cell of canvas in console and creates new empty canvas after. Checks if console was resized during drawing: if true sets previous frame to null, else saves last frame ↓
+```
+example.Draw();
 ```
