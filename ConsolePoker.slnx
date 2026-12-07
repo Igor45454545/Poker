@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="ConsolePoker.App/ConsolePoker.App.csproj" />
+  <Project Path="ConsolePoker.Core/ConsolePoker.Core.csproj" />
+</Solution>

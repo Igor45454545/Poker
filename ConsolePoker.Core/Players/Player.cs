@@ -1,4 +1,4 @@
-using ConsolePoker.CardObject;
+using ConsolePoker.Game;
 
 namespace ConsolePoker.Player {
     public class Player
