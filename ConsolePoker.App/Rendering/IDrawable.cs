@@ -1,4 +1,4 @@
-namespace ConsolePoker.Rendering
+namespace ConsolePoker.App.Rendering
 {
     public interface IDrawable
     {

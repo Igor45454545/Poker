@@ -10,7 +10,7 @@ The complete file and logic structure can be found in the [README](README.md) fi
 
 ## TODO
 - [x] Add .gitignore
-- [ ] Scene system (Scene, GameObject, Renderer)
+- [x] Scene system (Scene, GameObject, Renderer)
 - [ ] Deck view
 - [ ] Hand view
 - [ ] Chips view
@@ -39,7 +39,7 @@ dotnet run --project ConsolePoker.App
 ```
 Debuging
 ```
-isn't implemented yet
+in work
 ```
 
 
@@ -108,7 +108,13 @@ ConsolePoker.sln
       ├── Program.cs
       ├── Rendering/
       │    ├── Renderer.cs
+      │    ├── Canvas.cs
+      │    ├── Cell.cs
       │    ├── Scene.cs
+      │    ├── GameObject.cs
+      │    ├── Anchor.cs
+      │    ├── Theme.cs
+      │    ├── Vector2Int.cs
       │    ├── IDrawable.cs 
       │    ├── IBehaviour.cs
       │    ├── Ui/
@@ -124,4 +130,28 @@ ConsolePoker.sln
            ├── HandView.cs
            ├── ChipsView.cs
            └── PlayerView.cs
+```
+
+## How Code Works
+### Rendering:
+- **Vector2Int.cs :**
+Creates 2D vector from 2 integers (x, y). Can be added to anothere 2D vector.
+```
+Vector2Int pos = new Vector2Int(X. Y)
+pos.X, pos.Y
+pos + startPos 
+```
+- **Theme.cs :**
+Contains.
+```
+Vector2Int pos = new Vector2Int(X. Y)
+pos.X, pos.Y
+pos + startPos 
+```
+- **Vector2Int.cs :**
+Creates 2D vector from 2 integers (x, y). Can be added to anothere 2D vector.
+```
+Vector2Int pos = new Vector2Int(X. Y)
+pos.X, pos.Y
+pos + startPos 
 ```

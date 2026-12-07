@@ -1,18 +1,7 @@
-namespace ConsolePoker.Rendering {
+namespace ConsolePoker.App.Rendering {
     public enum Direction {
         Row,
         Column    
-    }
-    public enum Anchor {
-        TopLeft,
-        Top,
-        TopRight,
-        Left,
-        Center,
-        Right,
-        BottomLeft,
-        Bottom,
-        BottomRight
     }
     public class Container : IDrawable {
         public List<IDrawable> Objects { get; set; }

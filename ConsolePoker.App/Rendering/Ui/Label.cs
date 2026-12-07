@@ -1,5 +1,5 @@
 
-namespace ConsolePoker.Rendering {
+namespace ConsolePoker.App.Rendering {
     public class Label : IDrawable {
         public string Text { get; set; }
         public ConsoleColor Foreground { get; }

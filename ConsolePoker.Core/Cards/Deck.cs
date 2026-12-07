@@ -1,6 +1,4 @@
-using System.Linq.Expressions;
-
-namespace ConsolePoker.Game {
+namespace ConsolePoker.Core.Game {
     public class Deck
     {
         private List<Card> Cards;

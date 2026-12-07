@@ -1,6 +1,6 @@
-using ConsolePoker.Game;
+using ConsolePoker.Core.Game;
 
-namespace ConsolePoker.Player {
+namespace ConsolePoker.Core.Player {
     public class Player
     {
         public List<Card> Hand { get; set; }

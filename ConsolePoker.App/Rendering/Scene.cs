@@ -1,21 +1,19 @@
-namespace ConsolePoker.Rendering
+namespace ConsolePoker.App.Rendering
 {
-    public class SceneElement
-    {
-        public IDrawable Item;
-        public Anchor Anchor;
-        public int OffsetX;
-        public int OffsetY;
-
-        public SceneElement(IDrawable item, Anchor anchor = Anchor.TopRight, int offsetX = 0, int offsetY = 0) {
-            Item = item;
-            Anchor = anchor;
-            OffsetX = offsetX;
-            OffsetY = offsetY;
-        }
-    }
     public class Scene
     {
-        
+        public string Name;
+        public List<GameObject> GameObjects { get; } = new List<GameObject>();
+
+        public Scene(string name = "example_scene") {
+            Name = name;
+            Add(new GameObject(new Label(Name), Anchor.Top));
+        }
+        public void Add(GameObject gameObject) {
+            GameObjects.Add(gameObject);
+        }
+        public void Remove(GameObject gameObject) {
+            GameObjects.Remove(gameObject);
+        }
     }
 }

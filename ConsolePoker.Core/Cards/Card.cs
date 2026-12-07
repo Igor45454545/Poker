@@ -1,6 +1,4 @@
-using System;
-
-namespace ConsolePoker.Game
+namespace ConsolePoker.Core.Game
 {
     public enum Suit {
         Hearts = '♥',

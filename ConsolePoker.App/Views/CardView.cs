@@ -1,6 +1,6 @@
-using ConsolePoker.Game;
+using ConsolePoker.Core.Game;
 
-namespace ConsolePoker.Rendering.Views
+namespace ConsolePoker.App.Rendering.Views
 {
     public class CardView : IDrawable {
         public Card Card { get; }
