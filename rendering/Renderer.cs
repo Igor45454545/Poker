@@ -68,7 +68,7 @@ namespace ConsolePoker.Rendering {
         public void Render(){
             ClearCanvas();
             foreach (SceneItem item in SceneItems) {
-                AddElementAnchored(item.Anchor, item.Item, item.OffsetX, item.OffsetY);
+                AddElementAnchored(item.Item, item.Anchor, item.OffsetX, item.OffsetY);
             }
             PrintCanvas();
             PreviousFrame = Cells;
@@ -133,7 +133,7 @@ namespace ConsolePoker.Rendering {
         public void AddSceneItem(IDrawable item, Anchor anchor = Anchor.TopLeft, int offsetX = 0, int offsetY = 0) {
             SceneItems.Add(new SceneItem(item, anchor, offsetX, offsetY));
         }
-        public void AddElementAnchored(Anchor anchor, IDrawable element, int offsetX = 0, int offsetY = 0) {
+        public void AddElementAnchored(IDrawable element, Anchor anchor, int offsetX = 0, int offsetY = 0) {
             Cell[,] elementCells = element.ToElement();
             int eWidth = elementCells.GetLength(1);
             int eHeight = elementCells.GetLength(0);
